@@ -1,0 +1,191 @@
+/* Ultra Premium Glassmorphism - Yellow & White Gradient Theme */
+:root {
+    --primary: #c89b27;
+    --primary-dark: #a37c1a;
+    --primary-glow: rgba(200, 155, 39, 0.4);
+    --glass-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.8);
+    --glass-highlight: rgba(255, 255, 255, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    /* Beautiful yellow-white gradient */
+    background: linear-gradient(135deg, #ffffff 0%, #fffdf4 30%, #fff3ba 70%, #fceabb 100%);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #333333;
+}
+
+.night-sky { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+/* The Glowing Background Orbs */
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    animation: floatOrb 15s infinite alternate ease-in-out;
+    opacity: 0.8;
+}
+
+.orb-1 { width: 45vw; height: 45vw; background: rgba(255, 255, 255, 0.9); top: -10%; left: -10%; }
+.orb-2 { width: 55vw; height: 55vw; background: rgba(250, 217, 97, 0.4); bottom: -20%; right: -10%; animation-delay: -5s; }
+.orb-3 { width: 35vw; height: 35vw; background: rgba(255, 230, 130, 0.5); top: 40%; left: 50%; animation-delay: -10s; transform: translate(-50%, -50%); }
+
+@keyframes floatOrb {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.1) translate(40px, -40px); }
+}
+
+.moon {
+    position: absolute;
+    top: 12%; right: 12%;
+    width: 140px; height: 140px;
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: -25px 25px 0 0 var(--primary);
+    filter: drop-shadow(0 0 20px var(--primary-glow));
+    animation: floatMoon 8s ease-in-out infinite;
+}
+
+.star { position: absolute; background: rgba(200, 155, 39, 0.4); border-radius: 50%; animation: twinkle infinite alternate; }
+
+@keyframes floatMoon {
+    0%, 100% { transform: translateY(0) rotate(15deg); }
+    50% { transform: translateY(-25px) rotate(22deg); }
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.6); }
+    100% { opacity: 0.9; transform: scale(1.2); box-shadow: 0 0 10px rgba(200, 155, 39, 0.6); }
+}
+
+.container { position: relative; z-index: 10; width: 90%; max-width: 850px; display: flex; justify-content: center; }
+
+/* The Advanced Glass Card */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border: 1px solid var(--glass-border);
+    border-top: 2px solid var(--glass-highlight);
+    border-left: 2px solid var(--glass-highlight);
+    border-radius: 40px;
+    padding: 5rem 4rem;
+    text-align: center;
+    box-shadow: 0 30px 60px -15px rgba(200, 155, 39, 0.2), inset 0 0 30px rgba(255, 255, 255, 0.9);
+    transform: translateY(40px) scale(0.95);
+    opacity: 0;
+    animation: slideUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+/* Glass shine sweeping effect */
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 40%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.9), transparent);
+    transform: skewX(-25deg);
+    animation: shine 7s infinite cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes shine {
+    0% { left: -100%; }
+    30% { left: 200%; }
+    100% { left: 200%; }
+}
+
+@keyframes slideUp {
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+h1 {
+    font-family: 'Amiri', serif;
+    font-size: 5rem;
+    margin-bottom: 2rem;
+    min-height: 120px;
+    display: inline-block;
+    border-left: 5px solid var(--primary);
+    padding-left: 20px;
+    white-space: nowrap;
+    animation: cursorBlink 0.8s infinite;
+    letter-spacing: 1px;
+    
+    /* Yellow-White-Gold Gradient Text */
+    background: linear-gradient(135deg, #d4af37, #b58d22, #cda434);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(200, 155, 39, 0.25));
+}
+
+@keyframes cursorBlink {
+    0%, 100% { border-color: transparent; }
+    50% { border-color: var(--primary); }
+}
+
+.subtitle {
+    font-size: 1.8rem;
+    color: #6d5b33;
+    margin-bottom: 3.5rem;
+    min-height: 60px;
+    line-height: 1.9;
+    font-weight: 700;
+}
+
+.decorations {
+    font-size: 4rem;
+    display: flex;
+    justify-content: center;
+    gap: 3.5rem;
+}
+
+.star-icon {
+    animation: advancedPulse 4s ease-in-out infinite;
+    display: inline-block;
+    filter: drop-shadow(0 0 15px rgba(200, 155, 39, 0.5));
+}
+
+.star-icon:nth-child(2) {
+    animation-delay: 2s;
+    font-size: 4.5rem;
+    transform: translateY(-15px);
+}
+
+@keyframes advancedPulse {
+    0%, 100% { transform: scale(1) translateY(0); filter: drop-shadow(0 0 10px rgba(200, 155, 39, 0.3)); }
+    50% { transform: scale(1.15) translateY(-8px); filter: drop-shadow(0 0 25px rgba(200, 155, 39, 0.7)); }
+}
+
+@media (max-width: 600px) {
+    h1 { font-size: 3.2rem; min-height: 90px; }
+    .subtitle { font-size: 1.3rem; }
+    .glass-card { padding: 3.5rem 2rem; border-radius: 35px; }
+    .moon { width: 90px; height: 90px; box-shadow: -15px 15px 0 0 var(--primary); }
+    .decorations { font-size: 2.8rem; }
+    .star-icon:nth-child(2) { font-size: 3.3rem; }
+}
+
+/* Signature */
+.footer-signature {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Cairo', sans-serif;
+    font-size: 1rem;
+    color: #8b7952;
+    letter-spacing: 3px;
+    z-index: 20;
+    pointer-events: none;
+    font-weight: 700;
+}
